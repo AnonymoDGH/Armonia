@@ -1,0 +1,46 @@
+# Binaries
+*.exe
+*.o
+*.obj
+*.dll
+
+# Data files (large)
+data/sequences.bin
+data/tokenizer.pkl
+data/vocab.bin
+data/vocab.txt
+
+# Checkpoints
+*.bin
+armonia_checkpoint.bin
+
+# Generated files
+generated.wav
+generated.mid
+generated.abc
+generated.pdf
+generated.musicxml
+generated_sheet.html
+output.wav
+output.mid
+output.abc
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Eigen (download separately)
+eigen/

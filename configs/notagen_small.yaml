@@ -1,0 +1,25 @@
+# Armonia - Small Configuration
+model_size: "small"
+model:
+  hidden_size: 768
+  intermediate_size: 3072
+  num_layers: 12
+  patch_level_layers: 12
+  character_level_layers: 3
+  num_heads: 12
+  patch_size: 16
+  max_seq_len: 2048
+  dropout: 0.1
+  use_musical_attention: false
+
+training:
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.0003
+  warmup_steps: 500
+
+generation:
+  temperature: 0.9
+  top_p: 0.95
+  top_k: 50
+  max_new_tokens: 512

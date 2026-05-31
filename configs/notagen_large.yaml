@@ -1,0 +1,71 @@
+# Tokenizer
+vocab_path: "data/vocab.json"
+merges_path: "data/merges.txt"
+
+# Model Architecture
+model_size: "large"
+model:
+  hidden_size: 1280
+  intermediate_size: 5120
+  num_layers: 20
+  patch_level_layers: 20
+  character_level_layers: 6
+  num_heads: 20
+  patch_size: 16
+  max_seq_len: 1024
+  dropout: 0.1
+  attention_dropout: 0.0
+  use_musical_attention: true
+  pre_norm: true
+
+# Training
+training:
+  batch_size: 4
+  epochs: 10
+  learning_rate: 0.0001
+  min_lr_ratio: 0.1
+  warmup_steps: 1000
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  max_grad_norm: 1.0
+  label_smoothing: 0.0
+  use_amp: true
+  gradient_accumulation_steps: 1
+  log_interval: 10
+  save_interval: 1000
+  eval_interval: 500
+
+# Dataset
+dataset:
+  train_index: "data/train.jsonl"
+  eval_index: "data/eval.jsonl"
+  max_seq_len: 1024
+  min_seq_len: 32
+  cache_dir: "data/cache/"
+
+# DPO / Reinforcement Learning
+dpo:
+  beta: 0.1
+  lambda: 10.0
+  optimization_steps: 10000
+  learning_rate: 0.000001
+  data_select_portion: 3
+
+# Generation / Inference
+generation:
+  temperature: 0.8
+  top_p: 0.9
+  top_k: 40
+  max_new_tokens: 1024
+  min_new_tokens: 32
+  repetition_penalty: 1.1
+  do_sample: true
+  num_return_sequences: 1
+
+# Paths
+paths:
+  output_dir: "output"
+  data_dir: "data"
+  model_path: ""
+  pretrained_path: ""
